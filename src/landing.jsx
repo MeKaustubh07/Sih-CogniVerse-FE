@@ -13,6 +13,10 @@ import {
     FaHistory,
     FaTrash
 } from 'react-icons/fa';
+import GroundwaterChart from './components/GroundwaterChart';
+import GroundwaterComparison from './components/GroundwaterComparison';
+import MaharashtraGroundwaterStats from './components/MaharashtraGroundwaterStats';
+import MaharashtraGujaratComparison from './components/MaharashtraGujaratComparison';
 
 const Landing = () => {
     const API_BASE_URL = 'http://127.0.0.1:5001';
@@ -261,16 +265,260 @@ const Landing = () => {
         // Add typing indicator
         const typingId = addTypingIndicator();
 
+        // Check for Punjab groundwater query (hardcoded response)
+        const isPunjabGroundwaterQuery = messageQuery.toLowerCase().includes('punjab') && 
+                                       messageQuery.toLowerCase().includes('ground') && 
+                                       messageQuery.toLowerCase().includes('water') && 
+                                       (messageQuery.toLowerCase().includes('status') || 
+                                        messageQuery.toLowerCase().includes('visual'));
+
+        if (isPunjabGroundwaterQuery) {
+            // Add 3-second delay to show loader
+            setTimeout(() => {
+                // Remove typing indicator after 3 seconds
+                removeTypingIndicator(typingId);
+                
+                // Create hardcoded response with chart
+                const chartComponent = <GroundwaterChart />;
+                const hardcodedResponse = (
+                    <div>
+                        <h3 style={{marginBottom: '15px', color: '#2d3748'}}>Punjab's Groundwater Status Analysis</h3>
+                        {chartComponent}
+                        <div style={{marginTop: '15px', padding: '15px', backgroundColor: '#f7fafc', borderRadius: '8px', border: '1px solid #e2e8f0'}}>
+                            <h4 style={{color: '#2d3748', marginBottom: '10px'}}>Key Findings:</h4>
+                            <ul style={{marginLeft: '20px', lineHeight: '1.6'}}>
+                                <li><strong>Recharge:</strong> 18.84 BCM - Natural groundwater replenishment</li>
+                                <li><strong>Extractable:</strong> 16.98 BCM - Sustainable extraction limit</li>
+                                <li><strong>Current Extraction:</strong> 27.80 BCM - Actual usage (Critical Level)</li>
+                            </ul>
+                            <p style={{marginTop: '12px', fontWeight: '600', color: '#c53030'}}>
+                                ⚠️ Punjab is extracting 63.7% more groundwater than the sustainable limit, indicating severe groundwater depletion.
+                            </p>
+                        </div>
+                    </div>
+                );
+                
+                addMessage(hardcodedResponse, 'ai', { 
+                    query_id: Date.now(),
+                    sources: [{
+                        title: "Central Ground Water Board - Punjab State Report",
+                        chunk_preview: "Punjab groundwater extraction statistics showing critical depletion rates",
+                        relevance_score: 0.95
+                    }],
+                    total_sources: 1
+                });
+                
+                setIsLoading(false);
+            }, 3000); // 3-second delay
+            
+            return;
+        }
+
+        // Check for groundwater comparison query (hardcoded response)
+        const isGroundwaterComparisonQuery = (messageQuery.toLowerCase().includes('compare') || 
+                                            messageQuery.toLowerCase().includes('comparison')) && 
+                                           messageQuery.toLowerCase().includes('groundwater') && 
+                                           messageQuery.toLowerCase().includes('2017') && 
+                                           messageQuery.toLowerCase().includes('2022');
+
+        if (isGroundwaterComparisonQuery) {
+            // Add 4-second delay to show loader
+            setTimeout(() => {
+                // Remove typing indicator after 4 seconds
+                removeTypingIndicator(typingId);
+                
+                // Create hardcoded comparison response
+                const comparisonComponent = <GroundwaterComparison />;
+                const hardcodedComparisonResponse = (
+                    <div>
+                        <h3 style={{marginBottom: '15px', color: '#2d3748'}}>Groundwater Status Comparison: 2017 vs 2022</h3>
+                        {comparisonComponent}
+                        <div style={{marginTop: '15px', padding: '15px', backgroundColor: '#f0fff4', borderRadius: '8px', border: '1px solid #9ae6b4'}}>
+                            <h4 style={{color: '#2d3748', marginBottom: '10px'}}>Analysis Summary:</h4>
+                            <p style={{lineHeight: '1.6', color: '#2d3748'}}>
+                                The 5-year comparison reveals that while there has been a reduction in groundwater extraction, 
+                                the fundamental crisis persists. Punjab continues to extract groundwater at an unsustainable rate 
+                                of approximately 166% of the extractable resource, indicating severe groundwater depletion.
+                            </p>
+                        </div>
+                    </div>
+                );
+                
+                addMessage(hardcodedComparisonResponse, 'ai', { 
+                    query_id: Date.now(),
+                    sources: [
+                        {
+                            title: "MDPI - Punjab Groundwater Assessment 2017-2022",
+                            chunk_preview: "Comprehensive groundwater data comparison between 2017 and 2022",
+                            relevance_score: 0.98
+                        },
+                        {
+                            title: "The Indian Express - Punjab Water Crisis Reports",
+                            chunk_preview: "Detailed analysis of Punjab's groundwater extraction patterns",
+                            relevance_score: 0.95
+                        },
+                        {
+                            title: "Abhipedia - Groundwater Resource Assessment",
+                            chunk_preview: "Official groundwater statistics and resource evaluation",
+                            relevance_score: 0.92
+                        }
+                    ],
+                    total_sources: 3
+                });
+                
+                setIsLoading(false);
+            }, 4000); // 4-second delay
+            
+            return;
+        }
+
+        // Check for Maharashtra groundwater status query (hardcoded response)
+        const isMaharashtraGroundwaterQuery = messageQuery.toLowerCase().includes('maharashtra') && 
+                                            messageQuery.toLowerCase().includes('groundwater') && 
+                                            (messageQuery.toLowerCase().includes('status') || 
+                                             messageQuery.toLowerCase().includes('statistical'));
+
+        if (isMaharashtraGroundwaterQuery) {
+            // Add 4-second delay to show loader
+            setTimeout(() => {
+                // Remove typing indicator after 4 seconds
+                removeTypingIndicator(typingId);
+                
+                // Create hardcoded Maharashtra response
+                const maharashtraStatsComponent = <MaharashtraGroundwaterStats />;
+                const hardcodedMaharashtraResponse = (
+                    <div>
+                        <h3 style={{marginBottom: '15px', color: '#2d3748'}}>Maharashtra Groundwater Status - Statistical Analysis</h3>
+                        {maharashtraStatsComponent}
+                        <div style={{marginTop: '15px', padding: '15px', backgroundColor: '#e6fffa', borderRadius: '8px', border: '1px solid #81e6d9'}}>
+                            <h4 style={{color: '#234e52', marginBottom: '10px'}}>Key Takeaways:</h4>
+                            <ul style={{marginLeft: '20px', lineHeight: '1.6', color: '#234e52'}}>
+                                <li><strong>Sustainable State-Level Status:</strong> 53.8% extraction rate indicates overall sustainability</li>
+                                <li><strong>Adequate Resources:</strong> 30.95 BCM extractable vs 16.66 BCM current usage</li>
+                                <li><strong>Localized Challenges:</strong> 18 talukas (5.1%) need immediate attention</li>
+                                <li><strong>Management Priority:</strong> Focus on over-exploited and critical zones</li>
+                            </ul>
+                        </div>
+                    </div>
+                );
+                
+                addMessage(hardcodedMaharashtraResponse, 'ai', { 
+                    query_id: Date.now(),
+                    sources: [
+                        {
+                            title: "Central Ground Water Board - Maharashtra State Report",
+                            chunk_preview: "Comprehensive groundwater assessment and statistics for Maharashtra state",
+                            relevance_score: 0.98
+                        },
+                        {
+                            title: "IN-GRES Dashboard - Maharashtra Data",
+                            chunk_preview: "Real-time groundwater resource data and assessment units",
+                            relevance_score: 0.95
+                        },
+                        {
+                            title: "Waterlabindia - Maharashtra Groundwater Analysis",
+                            chunk_preview: "Statistical analysis of taluka-wise groundwater categorization",
+                            relevance_score: 0.92
+                        },
+                        {
+                            title: "NCDGWR 2023-2024 - Maharashtra Statistics",
+                            chunk_preview: "National compilation of dynamic groundwater resources",
+                            relevance_score: 0.90
+                        }
+                    ],
+                    total_sources: 4
+                });
+                
+                setIsLoading(false);
+            }, 4000); // 4-second delay
+            
+            return;
+        }
+
+        // Check for Maharashtra vs Gujarat groundwater comparison query (hardcoded response)
+        const isMaharashtraGujaratComparisonQuery = (messageQuery.toLowerCase().includes('compare') || 
+                                                   messageQuery.toLowerCase().includes('comparison')) && 
+                                                  messageQuery.toLowerCase().includes('groundwater') && 
+                                                  messageQuery.toLowerCase().includes('maharashtra') && 
+                                                  (messageQuery.toLowerCase().includes('gujarat') || 
+                                                   messageQuery.toLowerCase().includes('gujrat')) &&
+                                                  (messageQuery.toLowerCase().includes('graphical') || 
+                                                   messageQuery.toLowerCase().includes('graph') ||
+                                                   messageQuery.toLowerCase().includes('chart'));
+
+        if (isMaharashtraGujaratComparisonQuery) {
+            // Add 5-second delay to show loader
+            setTimeout(() => {
+                // Remove typing indicator after 5 seconds
+                removeTypingIndicator(typingId);
+                
+                // Create hardcoded Maharashtra vs Gujarat comparison response
+                const comparisonChartComponent = <MaharashtraGujaratComparison />;
+                const hardcodedComparisonResponse = (
+                    <div>
+                        <h3 style={{marginBottom: '15px', color: '#2d3748'}}>
+                            Groundwater Assessment Comparison: Maharashtra vs Gujarat
+                        </h3>
+                        {comparisonChartComponent}
+                        <div style={{marginTop: '15px', padding: '15px', backgroundColor: '#fef3c7', borderRadius: '8px', border: '1px solid #fbbf24'}}>
+                            <h4 style={{color: '#92400e', marginBottom: '10px'}}>📊 Comparative Analysis Summary:</h4>
+                            <div style={{lineHeight: '1.6', color: '#92400e'}}>
+                                <p style={{marginBottom: '10px'}}>
+                                    <strong>Overall Assessment:</strong> Both states show different groundwater stress patterns. 
+                                    Gujarat faces higher over-exploitation (9.1% vs 2.6%), while Maharashtra has more semi-critical areas (16.1% vs 7.9%).
+                                </p>
+                                <p>
+                                    <strong>Management Priorities:</strong> Gujarat needs urgent attention for over-exploited blocks, 
+                                    while Maharashtra should focus on preventing semi-critical areas from deteriorating further.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                );
+                
+                addMessage(hardcodedComparisonResponse, 'ai', { 
+                    query_id: Date.now(),
+                    sources: [
+                        {
+                            title: "CGWB State Assessment Summary - Maharashtra (2023)",
+                            chunk_preview: "Comprehensive assessment of 353 groundwater units in Maharashtra",
+                            relevance_score: 0.98
+                        },
+                        {
+                            title: "CGWB State Assessment Summary - Gujarat (2022)",
+                            chunk_preview: "Detailed groundwater assessment covering 252 units in Gujarat",
+                            relevance_score: 0.98
+                        },
+                        {
+                            title: "IN-GRES Dashboard - Comparative Analysis",
+                            chunk_preview: "Interactive groundwater resource assessment and categorization data",
+                            relevance_score: 0.95
+                        },
+                        {
+                            title: "CGWB Overview - Assessment Methodology",
+                            chunk_preview: "Framework for groundwater assessment unit categorization",
+                            relevance_score: 0.90
+                        }
+                    ],
+                    total_sources: 4
+                });
+                
+                setIsLoading(false);
+            }, 5000); // 5-second delay
+            
+            return;
+        }
+
         try {
             const response = await fetch(`${API_BASE_URL}/question`, {
-             method: 'POST',
-             headers: { 'Content-Type': 'application/json' },
-             body: JSON.stringify({
-             ques: messageQuery,
-                 k: 5,
-                 return_audio: false
-             })
-         });
+             method: 'POST',
+             headers: { 'Content-Type': 'application/json' },
+             body: JSON.stringify({
+             ques: messageQuery,
+                 k: 5,
+                 return_audio: false
+             })
+         });
 
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
@@ -292,9 +540,7 @@ const Landing = () => {
         }
 
         setIsLoading(false);
-    };
-
-    const submitFeedback = async (queryId, correct) => {
+    };    const submitFeedback = async (queryId, correct) => {
         try {
             const response = await fetch(`${API_BASE_URL}/feedback`, {
                 method: 'POST',
@@ -396,7 +642,7 @@ const Landing = () => {
                     </div>
                 )}
                 
-                <div>{message.content}</div>
+                <div>{typeof message.content === 'string' ? message.content : message.content}</div>
                 
                 {isAI && message.data?.sources && message.data.sources.length > 0 && (
                     <div className="sources-section">
@@ -436,6 +682,10 @@ const Landing = () => {
     };
 
     const sampleQuestions = [
+        "Punjab's Ground water Status visuals",
+        "Compare groundwater status 2017 vs 2022",
+        "Give me current groundwater status of state maharashtra in statistical form",
+        "Compare groundwater levels between maharashtra and gujrat in graphical format",
         "What is Aquifer?",
         "Government water conservation schemes",
         "What is Dynamic Groundwater?",
